@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>НетВмятин акценты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet specimen board in the prototype's dark studio
+   IDEA   swatch board: each tile is a slice of the prototype painted with one accent
+   PICTURE tiles: header, Inter Bold heading, accent button, glass card with number, callout line
+   COLOUR graphite #141518; the accents are the subject
+   TYPE   Inter Bold headings, Montserrat UI
+   LAYOUT 3 columns laptop, 2 at 720, 1 on phone */
+:root{color-scheme:dark;--bg:#141518;--ink:#f2f2f0;--mute:#8b8d93;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 14px/1.6 "Montserrat",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.cap{font:500 10px/1.4 "Montserrat",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.top{max-width:1400px;margin:0 auto;padding:40px max(4vw,16px) 26px}
+.top h1{font:700 34px/1.1 "Inter",sans-serif;text-transform:uppercase;margin:8px 0 0;letter-spacing:-.01em}
+.top p{color:var(--mute);margin:10px 0 0;max-width:52em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 max(4vw,16px) 60px;max-width:1400px;margin:0 auto}
+.t{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 60% 30%,#2a2b30,#17181b 70%);outline:1px solid var(--line)}
+.bar{height:44px;display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid var(--line);color:#9a9ca1}
+.bar b{font:700 13px "Inter",sans-serif;color:#fff;letter-spacing:0;text-transform:none}
+.bar .on{color:#fff;box-shadow:0 2px 0 var(--a);padding-bottom:3px}
+.bar .call{margin-left:auto;white-space:nowrap;border:1px solid var(--a);color:#fff;padding:6px 10px}
+.body{position:relative;padding:26px 18px 22px}
+.h{font:700 22px/1.12 "Inter",sans-serif;text-transform:uppercase;margin:0 0 16px;max-width:12em}
+.btn{display:inline-flex;align-items:center;height:38px;padding:0 18px;background:var(--a);color:var(--on)}
+.car{position:absolute;right:-30px;bottom:36px;width:62%;opacity:.95}
+.callout{margin-top:22px;display:flex;align-items:center;gap:8px;color:#e8e8e6}
+.callout i{width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 30%,transparent)}
+.callout s{width:34px;height:1px;background:var(--a);text-decoration:none}
+.glass{position:relative;margin-top:18px;width:min(100%,300px);padding:16px 16px 14px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.26);border-radius:14px}
+.glass .n{font:700 30px/1 "Inter",sans-serif;color:var(--a)}
+.glass .g{font:700 13px/1.2 "Inter",sans-serif;text-transform:uppercase;margin:8px 0 4px}
+.glass p{margin:0;font-size:11px;line-height:1.5;color:#b4b6bb}
+.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.foot b{font-weight:500;color:#fff}
+.foot span{color:var(--mute)}
+.chip{width:14px;height:14px;background:var(--a);display:inline-block;vertical-align:-2px;margin-right:10px}
+.note{font-size:12px;color:var(--mute);padding:0 18px 14px;margin:0}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.bar .nav{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="cap" style="color:var(--mute)">НетВмятин · прототип главной</div>
+ <h1>Акцентный цвет</h1>
+ <p>Каждая плитка показывает, где акцент живёт на сайте: активный пункт меню, рамка «Заказать звонок», главная кнопка, точки и линии выносок на машине, номер в стеклянной плашке преимуществ. Всё остальное остаётся графитовым и белым.</p>
+</div>
+<div class="grid" id="g"></div>
+<script>
+{
+const A=[
+ ['Бордо','#7E160F','#ffffff','С текущего сайта: так покрашены кнопки «Отправить». Сдержанный, дорогой, сохраняет узнаваемость.'],
+ ['Сигнальный красный','#E3262B','#ffffff','Красный суппорт и задние фонари. Самый энергичный, как у спортивных марок.'],
+ ['Оранжевый','#FF5D0B','#111111','Тоже с текущего сайта, кнопка «Связаться со мной». Тёплый, заметный, «сервисный».'],
+ ['Электрик','#2F6BFF','#ffffff','Холодный технологичный синий. Ощущение инженерии и точности, как у EV-брендов.'],
+ ['Ледяной','#7FD4F0','#0d1a20','Светлый голубой, как блик на лаке. Самый «воздушный», хорошо сочетается со стеклом.'],
+ ['Лайм','#C6F432','#111111','Яркий и современный. Сильно выделяется, подходит, если хочется смелого образа.']
+];
+const car=`<svg class="car" viewBox="0 0 300 110" fill="none"><ellipse cx="150" cy="100" rx="140" ry="8" fill="#000" opacity=".5"/><path d="M14 78c0-12 8-18 24-22l48-10c22-16 46-26 80-26 26 0 44 8 64 22l40 6c14 2 22 10 22 22v10H14z" fill="#0b0b0c" stroke="#3a3b40"/><path d="M96 46c18-12 40-20 66-20 22 0 38 6 54 18z" fill="#1d1e22" stroke="#4a4b50"/><circle cx="70" cy="86" r="18" fill="#141416" stroke="#555"/><circle cx="232" cy="86" r="18" fill="#141416" stroke="#555"/><circle cx="70" cy="86" r="7" fill="#2a2b2f"/><circle cx="232" cy="86" r="7" fill="#2a2b2f"/><path d="M40 62c40-6 160-8 236 0" stroke="#fff" stroke-opacity=".18"/></svg>`;
+document.getElementById('g').innerHTML=A.map((a,i)=>`<article class="t" style="--a:${a[1]};--on:${a[2]}">
+ <div class="bar cap"><b>НетВмятин.рф</b><span class="nav on">Главная</span><span class="nav">Услуги</span><span class="call">Заказать звонок</span></div>
+ <div class="body">
+  <div class="callout cap"><i></i><s></s>Удаление вмятин</div>
+  <h2 class="h">Центр кузовного ремонта в Москве</h2>
+  <span class="btn cap">Получить консультацию</span>
+  <div class="glass"><div class="n">04</div><div class="g">Гарантия на работы</div><p>Предоставляем гарантию 1 года до 5 лет</p></div>
+ </div>
+ <div class="foot cap"><b><span class="chip"></span>${i+1}. ${a[0]}</b><span>${a[1]}</span></div>
+ <p class="note">${a[3]}</p>
+</article>`).join('');
+}
+</script>
+</body>
+</html>
